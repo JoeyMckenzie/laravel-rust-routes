@@ -14,7 +14,7 @@ const cli = join(import.meta.dirname, '../src/cli.ts');
 const roots: string[] = [];
 
 function project(name: string): string {
-    const root = mkdtempSync(join(tmpdir(), `route-helpers-${name}-`));
+    const root = mkdtempSync(join(tmpdir(), `laravel-rust-routes-${name}-`));
     cpSync(join(fixtures, name), root, { recursive: true });
     roots.push(root);
     return root;
@@ -82,7 +82,7 @@ describe('cli', () => {
         // With exclusion off, only the env keeps the e2e routes out.
         const configure = (env: string) =>
             writeFileSync(
-                join(root, 'route-helpers.config.json'),
+                join(root, 'laravel-rust-routes.config.json'),
                 JSON.stringify({
                     format: ['oxfmt'],
                     exclude: [],
@@ -100,7 +100,7 @@ describe('cli', () => {
 
     it('rejects unknown config options', () => {
         const root = project('converse');
-        writeFileSync(join(root, 'route-helpers.config.json'), JSON.stringify({ outfile: 'routes.ts' }));
+        writeFileSync(join(root, 'laravel-rust-routes.config.json'), JSON.stringify({ outfile: 'routes.ts' }));
 
         const result = run(root, 'generate', '--routes', 'routes.json');
         expect(result.status).toBe(1);

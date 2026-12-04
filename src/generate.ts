@@ -23,7 +23,7 @@ export interface Config extends RenderOptions {
     format: string[] | null;
 }
 
-export const configFile = 'route-helpers.config.json';
+export const configFile = 'laravel-rust-routes.config.json';
 
 export const defaultConfig: Config = {
     ...defaultRenderOptions,
@@ -34,7 +34,7 @@ export const defaultConfig: Config = {
 };
 
 /**
- * Reads `route-helpers.config.json` from `root` (or `file`, which must exist) over the defaults.
+ * Reads `laravel-rust-routes.config.json` from `root` (or `file`, which must exist) over the defaults.
  */
 export function loadConfig(root: string, file?: string): Config {
     const path = resolve(root, file ?? configFile);

@@ -1,4 +1,4 @@
-# @joeymckenzie/route-helpers
+# laravel-rust-routes
 
 Typed, [Wayfinder](https://github.com/laravel/wayfinder)-style route helpers for Laravel for Rust + Inertia React apps.
 
@@ -16,26 +16,26 @@ This replaces the `scripts/generate-routes.ts` copied across Laravel for Rust pr
 ## Use
 
 ```sh
-npm install --save-dev github:JoeyMckenzie/route-helpers   # or @joeymckenzie/route-helpers once published
+npm install --save-dev github:JoeyMckenzie/laravel-rust-routes   # or laravel-rust-routes once published
 ```
 
 ```json
 {
     "scripts": {
-        "routes:generate": "route-helpers generate",
-        "routes:check": "route-helpers check"
+        "routes:generate": "laravel-rust-routes generate",
+        "routes:check": "laravel-rust-routes check"
     }
 }
 ```
 
-- `route-helpers generate` writes the helpers and runs the formatter on them.
-- `route-helpers check` exits 1 when the committed file differs from what `generate` would write. In GitHub Actions it prints an `::error::` annotation. It writes its candidate next to the output (`routes.check-<pid>.ts`) so the formatter applies the project's settings, then deletes it.
+- `laravel-rust-routes generate` writes the helpers and runs the formatter on them.
+- `laravel-rust-routes check` exits 1 when the committed file differs from what `generate` would write. In GitHub Actions it prints an `::error::` annotation. It writes its candidate next to the output (`routes.check-<pid>.ts`) so the formatter applies the project's settings, then deletes it.
 
 Both take `--config <file>` and `--routes <file|->`, which reads a saved `route:list --json` table instead of running the command.
 
 ## Config
 
-`route-helpers.config.json` in the project root is optional. Every key has a default, and unknown keys are an error.
+`laravel-rust-routes.config.json` in the project root is optional. Every key has a default, and unknown keys are an error.
 
 | Key        | Default                                                     | What it does                                                                                                                                                    |
 | ---------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -57,8 +57,8 @@ Two routes that would get the same helper name, such as one handler on two URIs,
 
 ## Migrating a project
 
-1. `npm install --save-dev` this package and add `route-helpers.config.json` with `{ "format": ["vp", "fmt"] }`.
-2. Set `routes:generate` to `route-helpers generate` (keep `predev:vite` calling it), and add `routes:check`.
+1. `npm install --save-dev` this package and add `laravel-rust-routes.config.json` with `{ "format": ["vp", "fmt"] }`.
+2. Set `routes:generate` to `laravel-rust-routes generate` (keep `predev:vite` calling it), and add `routes:check`.
 3. In CI's "Route helpers" job, replace the `npm run routes:generate` + `git diff --exit-code` step with `npm run routes:check`.
 4. Delete `scripts/generate-routes.ts` and `scripts/generate-routes.test.ts`. If `vite.config.ts` `test.include` only matched them under `scripts/`, drop that pattern.
 5. Run `npm run routes:check`. It passes without regenerating anything.
