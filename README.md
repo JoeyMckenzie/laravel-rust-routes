@@ -75,7 +75,7 @@ The helpers come from the app's own route table, as all the copies already did. 
 ## Develop
 
 ```sh
-npm install
+npm ci             # npm 10's `npm install` crashes on vitest 5's peers; ci and npm 11 work
 npm test           # unit tests and fixture reproduction (uses oxfmt 0.79.0, the version vite-plus 1.8.0 bundles)
 npm run types:check
 npm run lint       # oxlint 1.94.0, the version vite-plus 1.8.0 bundles

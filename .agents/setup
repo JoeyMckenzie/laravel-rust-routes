@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Prepares an Amp orb: installs dependencies from the lockfile, which also builds dist/ through `prepare`.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+echo "Node $(node --version), npm $(npm --version)"
+
+# npm ci installs exactly the lockfile. npm 10's `npm install` crashes resolving vitest 5's peers, but ci doesn't resolve.
+time npm ci --no-audit --no-fund
