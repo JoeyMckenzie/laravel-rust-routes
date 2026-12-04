@@ -1,0 +1,498 @@
+[
+    {
+        "methods": ["GET", "HEAD"],
+        "uri": "/",
+        "domain": null,
+        "handler": "app::http::handlers::welcome::show",
+        "middleware": [
+            "laravel::cookie::EncryptCookies",
+            "laravel::session::middleware::StartSession",
+            "laravel::session::forgery::PreventRequestForgery",
+            "app::http::middleware::handle_inertia_requests::HandleInertiaRequests",
+            "app::http::middleware::logging::log_context"
+        ]
+    },
+    {
+        "methods": ["GET", "HEAD"],
+        "uri": "/register",
+        "domain": null,
+        "handler": "app::http::handlers::registrations::create",
+        "middleware": [
+            "laravel::cookie::EncryptCookies",
+            "laravel::session::middleware::StartSession",
+            "laravel::session::forgery::PreventRequestForgery",
+            "app::http::middleware::handle_inertia_requests::HandleInertiaRequests",
+            "app::http::middleware::logging::log_context",
+            "laravel::auth::middleware::RedirectIfAuthenticated"
+        ]
+    },
+    {
+        "methods": ["POST"],
+        "uri": "/register",
+        "domain": null,
+        "handler": "app::http::handlers::registrations::store",
+        "middleware": [
+            "laravel::cookie::EncryptCookies",
+            "laravel::session::middleware::StartSession",
+            "laravel::session::forgery::PreventRequestForgery",
+            "app::http::middleware::handle_inertia_requests::HandleInertiaRequests",
+            "app::http::middleware::logging::log_context",
+            "laravel::auth::middleware::RedirectIfAuthenticated",
+            "laravel::http::middleware::throttle::Throttle"
+        ]
+    },
+    {
+        "methods": ["GET", "HEAD"],
+        "uri": "/login",
+        "domain": null,
+        "handler": "app::http::handlers::sessions::create",
+        "middleware": [
+            "laravel::cookie::EncryptCookies",
+            "laravel::session::middleware::StartSession",
+            "laravel::session::forgery::PreventRequestForgery",
+            "app::http::middleware::handle_inertia_requests::HandleInertiaRequests",
+            "app::http::middleware::logging::log_context",
+            "laravel::auth::middleware::RedirectIfAuthenticated"
+        ]
+    },
+    {
+        "methods": ["POST"],
+        "uri": "/login",
+        "domain": null,
+        "handler": "app::http::handlers::sessions::store",
+        "middleware": [
+            "laravel::cookie::EncryptCookies",
+            "laravel::session::middleware::StartSession",
+            "laravel::session::forgery::PreventRequestForgery",
+            "app::http::middleware::handle_inertia_requests::HandleInertiaRequests",
+            "app::http::middleware::logging::log_context",
+            "laravel::auth::middleware::RedirectIfAuthenticated"
+        ]
+    },
+    {
+        "methods": ["GET", "HEAD"],
+        "uri": "/forgot-password",
+        "domain": null,
+        "handler": "app::http::handlers::password_reset_links::create",
+        "middleware": [
+            "laravel::cookie::EncryptCookies",
+            "laravel::session::middleware::StartSession",
+            "laravel::session::forgery::PreventRequestForgery",
+            "app::http::middleware::handle_inertia_requests::HandleInertiaRequests",
+            "app::http::middleware::logging::log_context",
+            "laravel::auth::middleware::RedirectIfAuthenticated"
+        ]
+    },
+    {
+        "methods": ["POST"],
+        "uri": "/forgot-password",
+        "domain": null,
+        "handler": "app::http::handlers::password_reset_links::store",
+        "middleware": [
+            "laravel::cookie::EncryptCookies",
+            "laravel::session::middleware::StartSession",
+            "laravel::session::forgery::PreventRequestForgery",
+            "app::http::middleware::handle_inertia_requests::HandleInertiaRequests",
+            "app::http::middleware::logging::log_context",
+            "laravel::auth::middleware::RedirectIfAuthenticated",
+            "laravel::http::middleware::throttle::Throttle"
+        ]
+    },
+    {
+        "methods": ["GET", "HEAD"],
+        "uri": "/reset-password/{token}",
+        "domain": null,
+        "handler": "app::http::handlers::new_passwords::create",
+        "middleware": [
+            "laravel::cookie::EncryptCookies",
+            "laravel::session::middleware::StartSession",
+            "laravel::session::forgery::PreventRequestForgery",
+            "app::http::middleware::handle_inertia_requests::HandleInertiaRequests",
+            "app::http::middleware::logging::log_context",
+            "laravel::auth::middleware::RedirectIfAuthenticated"
+        ]
+    },
+    {
+        "methods": ["POST"],
+        "uri": "/reset-password",
+        "domain": null,
+        "handler": "app::http::handlers::new_passwords::store",
+        "middleware": [
+            "laravel::cookie::EncryptCookies",
+            "laravel::session::middleware::StartSession",
+            "laravel::session::forgery::PreventRequestForgery",
+            "app::http::middleware::handle_inertia_requests::HandleInertiaRequests",
+            "app::http::middleware::logging::log_context",
+            "laravel::auth::middleware::RedirectIfAuthenticated",
+            "laravel::http::middleware::throttle::Throttle"
+        ]
+    },
+    {
+        "methods": ["DELETE"],
+        "uri": "/logout",
+        "domain": null,
+        "handler": "app::http::handlers::sessions::destroy",
+        "middleware": [
+            "laravel::cookie::EncryptCookies",
+            "laravel::session::middleware::StartSession",
+            "laravel::session::forgery::PreventRequestForgery",
+            "app::http::middleware::handle_inertia_requests::HandleInertiaRequests",
+            "app::http::middleware::logging::log_context",
+            "laravel::auth::middleware::Authenticate"
+        ]
+    },
+    {
+        "methods": ["GET", "HEAD"],
+        "uri": "/verify-email",
+        "domain": null,
+        "handler": "app::http::handlers::email_verification::show",
+        "middleware": [
+            "laravel::cookie::EncryptCookies",
+            "laravel::session::middleware::StartSession",
+            "laravel::session::forgery::PreventRequestForgery",
+            "app::http::middleware::handle_inertia_requests::HandleInertiaRequests",
+            "app::http::middleware::logging::log_context",
+            "laravel::auth::middleware::Authenticate"
+        ]
+    },
+    {
+        "methods": ["POST"],
+        "uri": "/verify-email",
+        "domain": null,
+        "handler": "app::http::handlers::email_verification::store",
+        "middleware": [
+            "laravel::cookie::EncryptCookies",
+            "laravel::session::middleware::StartSession",
+            "laravel::session::forgery::PreventRequestForgery",
+            "app::http::middleware::handle_inertia_requests::HandleInertiaRequests",
+            "app::http::middleware::logging::log_context",
+            "laravel::auth::middleware::Authenticate",
+            "laravel::http::middleware::throttle::Throttle"
+        ]
+    },
+    {
+        "methods": ["GET", "HEAD"],
+        "uri": "/verify-email/{id}/{hash}",
+        "domain": null,
+        "handler": "app::http::handlers::verification_links::show",
+        "middleware": [
+            "laravel::cookie::EncryptCookies",
+            "laravel::session::middleware::StartSession",
+            "laravel::session::forgery::PreventRequestForgery",
+            "app::http::middleware::handle_inertia_requests::HandleInertiaRequests",
+            "app::http::middleware::logging::log_context",
+            "laravel::auth::middleware::Authenticate",
+            "laravel::http::middleware::throttle::Throttle"
+        ]
+    },
+    {
+        "methods": ["GET", "HEAD"],
+        "uri": "/invitations/{invitation}",
+        "domain": null,
+        "handler": "app::http::handlers::invitations::show",
+        "middleware": [
+            "laravel::cookie::EncryptCookies",
+            "laravel::session::middleware::StartSession",
+            "laravel::session::forgery::PreventRequestForgery",
+            "app::http::middleware::handle_inertia_requests::HandleInertiaRequests",
+            "app::http::middleware::logging::log_context",
+            "laravel::auth::middleware::Authenticate"
+        ]
+    },
+    {
+        "methods": ["POST"],
+        "uri": "/invitations/{invitation}/acceptance",
+        "domain": null,
+        "handler": "app::http::handlers::invitations::acceptance::store",
+        "middleware": [
+            "laravel::cookie::EncryptCookies",
+            "laravel::session::middleware::StartSession",
+            "laravel::session::forgery::PreventRequestForgery",
+            "app::http::middleware::handle_inertia_requests::HandleInertiaRequests",
+            "app::http::middleware::logging::log_context",
+            "laravel::auth::middleware::Authenticate",
+            "laravel::routing::middleware::ValidateSignature"
+        ]
+    },
+    {
+        "methods": ["GET", "HEAD"],
+        "uri": "/dashboard",
+        "domain": null,
+        "handler": "app::http::handlers::dashboard::show",
+        "middleware": [
+            "laravel::cookie::EncryptCookies",
+            "laravel::session::middleware::StartSession",
+            "laravel::session::forgery::PreventRequestForgery",
+            "app::http::middleware::handle_inertia_requests::HandleInertiaRequests",
+            "app::http::middleware::logging::log_context",
+            "laravel::auth::middleware::Authenticate",
+            "laravel::auth::middleware::RequireVerifiedEmail"
+        ]
+    },
+    {
+        "methods": ["GET", "HEAD"],
+        "uri": "/workspaces/create",
+        "domain": null,
+        "handler": "app::http::handlers::workspaces::create",
+        "middleware": [
+            "laravel::cookie::EncryptCookies",
+            "laravel::session::middleware::StartSession",
+            "laravel::session::forgery::PreventRequestForgery",
+            "app::http::middleware::handle_inertia_requests::HandleInertiaRequests",
+            "app::http::middleware::logging::log_context",
+            "laravel::auth::middleware::Authenticate",
+            "laravel::auth::middleware::RequireVerifiedEmail"
+        ]
+    },
+    {
+        "methods": ["POST"],
+        "uri": "/workspaces",
+        "domain": null,
+        "handler": "app::http::handlers::workspaces::store",
+        "middleware": [
+            "laravel::cookie::EncryptCookies",
+            "laravel::session::middleware::StartSession",
+            "laravel::session::forgery::PreventRequestForgery",
+            "app::http::middleware::handle_inertia_requests::HandleInertiaRequests",
+            "app::http::middleware::logging::log_context",
+            "laravel::auth::middleware::Authenticate",
+            "laravel::auth::middleware::RequireVerifiedEmail"
+        ]
+    },
+    {
+        "methods": ["GET", "HEAD"],
+        "uri": "/workspaces/{workspace}",
+        "domain": null,
+        "handler": "app::http::handlers::workspaces::show",
+        "middleware": [
+            "laravel::cookie::EncryptCookies",
+            "laravel::session::middleware::StartSession",
+            "laravel::session::forgery::PreventRequestForgery",
+            "app::http::middleware::handle_inertia_requests::HandleInertiaRequests",
+            "app::http::middleware::logging::log_context",
+            "laravel::auth::middleware::Authenticate",
+            "laravel::auth::middleware::RequireVerifiedEmail"
+        ]
+    },
+    {
+        "methods": ["POST"],
+        "uri": "/workspaces/{workspace}/channels",
+        "domain": null,
+        "handler": "app::http::handlers::workspaces::channels::store",
+        "middleware": [
+            "laravel::cookie::EncryptCookies",
+            "laravel::session::middleware::StartSession",
+            "laravel::session::forgery::PreventRequestForgery",
+            "app::http::middleware::handle_inertia_requests::HandleInertiaRequests",
+            "app::http::middleware::logging::log_context",
+            "laravel::auth::middleware::Authenticate",
+            "laravel::auth::middleware::RequireVerifiedEmail"
+        ]
+    },
+    {
+        "methods": ["GET", "HEAD"],
+        "uri": "/workspaces/{workspace}/channels/{channel}",
+        "domain": null,
+        "handler": "app::http::handlers::workspaces::channels::show",
+        "middleware": [
+            "laravel::cookie::EncryptCookies",
+            "laravel::session::middleware::StartSession",
+            "laravel::session::forgery::PreventRequestForgery",
+            "app::http::middleware::handle_inertia_requests::HandleInertiaRequests",
+            "app::http::middleware::logging::log_context",
+            "laravel::auth::middleware::Authenticate",
+            "laravel::auth::middleware::RequireVerifiedEmail"
+        ]
+    },
+    {
+        "methods": ["POST"],
+        "uri": "/workspaces/{workspace}/channels/{channel}/messages",
+        "domain": null,
+        "handler": "app::http::handlers::workspaces::channels::messages::store",
+        "middleware": [
+            "laravel::cookie::EncryptCookies",
+            "laravel::session::middleware::StartSession",
+            "laravel::session::forgery::PreventRequestForgery",
+            "app::http::middleware::handle_inertia_requests::HandleInertiaRequests",
+            "app::http::middleware::logging::log_context",
+            "laravel::auth::middleware::Authenticate",
+            "laravel::auth::middleware::RequireVerifiedEmail"
+        ]
+    },
+    {
+        "methods": ["PUT", "PATCH"],
+        "uri": "/workspaces/{workspace}/channels/{channel}/messages/{message}",
+        "domain": null,
+        "handler": "app::http::handlers::workspaces::channels::messages::update",
+        "middleware": [
+            "laravel::cookie::EncryptCookies",
+            "laravel::session::middleware::StartSession",
+            "laravel::session::forgery::PreventRequestForgery",
+            "app::http::middleware::handle_inertia_requests::HandleInertiaRequests",
+            "app::http::middleware::logging::log_context",
+            "laravel::auth::middleware::Authenticate",
+            "laravel::auth::middleware::RequireVerifiedEmail"
+        ]
+    },
+    {
+        "methods": ["DELETE"],
+        "uri": "/workspaces/{workspace}/channels/{channel}/messages/{message}",
+        "domain": null,
+        "handler": "app::http::handlers::workspaces::channels::messages::destroy",
+        "middleware": [
+            "laravel::cookie::EncryptCookies",
+            "laravel::session::middleware::StartSession",
+            "laravel::session::forgery::PreventRequestForgery",
+            "app::http::middleware::handle_inertia_requests::HandleInertiaRequests",
+            "app::http::middleware::logging::log_context",
+            "laravel::auth::middleware::Authenticate",
+            "laravel::auth::middleware::RequireVerifiedEmail"
+        ]
+    },
+    {
+        "methods": ["POST"],
+        "uri": "/workspaces/{workspace}/channels/{channel}/messages/{message}/reactions",
+        "domain": null,
+        "handler": "app::http::handlers::workspaces::channels::messages::reactions::store",
+        "middleware": [
+            "laravel::cookie::EncryptCookies",
+            "laravel::session::middleware::StartSession",
+            "laravel::session::forgery::PreventRequestForgery",
+            "app::http::middleware::handle_inertia_requests::HandleInertiaRequests",
+            "app::http::middleware::logging::log_context",
+            "laravel::auth::middleware::Authenticate",
+            "laravel::auth::middleware::RequireVerifiedEmail"
+        ]
+    },
+    {
+        "methods": ["DELETE"],
+        "uri": "/workspaces/{workspace}/channels/{channel}/messages/{message}/reactions/{reaction}",
+        "domain": null,
+        "handler": "app::http::handlers::workspaces::channels::messages::reactions::destroy",
+        "middleware": [
+            "laravel::cookie::EncryptCookies",
+            "laravel::session::middleware::StartSession",
+            "laravel::session::forgery::PreventRequestForgery",
+            "app::http::middleware::handle_inertia_requests::HandleInertiaRequests",
+            "app::http::middleware::logging::log_context",
+            "laravel::auth::middleware::Authenticate",
+            "laravel::auth::middleware::RequireVerifiedEmail"
+        ]
+    },
+    {
+        "methods": ["GET", "HEAD"],
+        "uri": "/workspaces/{workspace}/members",
+        "domain": null,
+        "handler": "app::http::handlers::workspaces::members::index",
+        "middleware": [
+            "laravel::cookie::EncryptCookies",
+            "laravel::session::middleware::StartSession",
+            "laravel::session::forgery::PreventRequestForgery",
+            "app::http::middleware::handle_inertia_requests::HandleInertiaRequests",
+            "app::http::middleware::logging::log_context",
+            "laravel::auth::middleware::Authenticate",
+            "laravel::auth::middleware::RequireVerifiedEmail"
+        ]
+    },
+    {
+        "methods": ["POST"],
+        "uri": "/workspaces/{workspace}/members",
+        "domain": null,
+        "handler": "app::http::handlers::workspaces::members::store",
+        "middleware": [
+            "laravel::cookie::EncryptCookies",
+            "laravel::session::middleware::StartSession",
+            "laravel::session::forgery::PreventRequestForgery",
+            "app::http::middleware::handle_inertia_requests::HandleInertiaRequests",
+            "app::http::middleware::logging::log_context",
+            "laravel::auth::middleware::Authenticate",
+            "laravel::auth::middleware::RequireVerifiedEmail",
+            "laravel::http::middleware::throttle::Throttle"
+        ]
+    },
+    {
+        "methods": ["GET", "HEAD"],
+        "uri": "/workspaces/{workspace}/search",
+        "domain": null,
+        "handler": "app::http::handlers::workspaces::search::index",
+        "middleware": [
+            "laravel::cookie::EncryptCookies",
+            "laravel::session::middleware::StartSession",
+            "laravel::session::forgery::PreventRequestForgery",
+            "app::http::middleware::handle_inertia_requests::HandleInertiaRequests",
+            "app::http::middleware::logging::log_context",
+            "laravel::auth::middleware::Authenticate",
+            "laravel::auth::middleware::RequireVerifiedEmail"
+        ]
+    },
+    {
+        "methods": ["GET", "HEAD"],
+        "uri": "/attachments/{attachment}",
+        "domain": null,
+        "handler": "app::http::handlers::attachments::show",
+        "middleware": [
+            "laravel::cookie::EncryptCookies",
+            "laravel::session::middleware::StartSession",
+            "laravel::session::forgery::PreventRequestForgery",
+            "app::http::middleware::handle_inertia_requests::HandleInertiaRequests",
+            "app::http::middleware::logging::log_context",
+            "laravel::auth::middleware::Authenticate",
+            "laravel::auth::middleware::RequireVerifiedEmail"
+        ]
+    },
+    {
+        "methods": ["GET", "HEAD"],
+        "uri": "/attachments/{attachment}/thumbnail",
+        "domain": null,
+        "handler": "app::http::handlers::attachments::thumbnail::show",
+        "middleware": [
+            "laravel::cookie::EncryptCookies",
+            "laravel::session::middleware::StartSession",
+            "laravel::session::forgery::PreventRequestForgery",
+            "app::http::middleware::handle_inertia_requests::HandleInertiaRequests",
+            "app::http::middleware::logging::log_context",
+            "laravel::auth::middleware::Authenticate",
+            "laravel::auth::middleware::RequireVerifiedEmail"
+        ]
+    },
+    {
+        "methods": ["GET", "HEAD"],
+        "uri": "/api/version",
+        "domain": null,
+        "handler": "app::routes::api::routes::{{closure}}",
+        "middleware": []
+    },
+    {
+        "methods": ["POST"],
+        "uri": "/broadcasting/auth",
+        "domain": null,
+        "handler": "laravel::broadcast::channels::Channels",
+        "middleware": [
+            "laravel::cookie::EncryptCookies",
+            "laravel::session::middleware::StartSession",
+            "laravel::session::forgery::PreventRequestForgery",
+            "app::http::middleware::handle_inertia_requests::HandleInertiaRequests",
+            "app::http::middleware::logging::log_context"
+        ]
+    },
+    {
+        "methods": ["GET", "POST", "HEAD"],
+        "uri": "/_workflow/resume",
+        "domain": null,
+        "handler": "laravel::workflow::url::accept",
+        "middleware": []
+    },
+    {
+        "methods": ["ANY"],
+        "uri": "/{fallback}",
+        "domain": null,
+        "handler": "app::routes::web::routes::{{closure}}",
+        "middleware": [
+            "laravel::cookie::EncryptCookies",
+            "laravel::session::middleware::StartSession",
+            "laravel::session::forgery::PreventRequestForgery",
+            "app::http::middleware::handle_inertia_requests::HandleInertiaRequests",
+            "app::http::middleware::logging::log_context"
+        ]
+    }
+]
